@@ -4,7 +4,7 @@ A Python-based AI Text Summarizer that uses a pre-trained Transformer model to g
 
 ## Project Overview
 
-This project demonstrates how Generative AI and Large Language Models can be used for automatic text summarization. It uses the DistilBART model from Hugging Face to generate summaries of input text.
+This project demonstrates how Generative AI and Transformer-based language models can be used for automatic text summarization. It uses the DistilBART model from Hugging Face to generate shorter versions of input passages while preserving their main ideas.
 
 ## Features
 
@@ -22,7 +22,7 @@ This project demonstrates how Generative AI and Large Language Models can be use
 - Python
 - PyTorch
 - Hugging Face Transformers
-- DistilBART (distilbart-cnn-12-6)
+- DistilBART (`sshleifer/distilbart-cnn-12-6`)
 - Jupyter Notebook
 - IPyWidgets
 
@@ -40,39 +40,53 @@ AI-Text-Summarizer/
 
 1. Clone the repository:
 
-   `git clone https://github.com/nathaneil-9/AI-Text-Summarizer`
+   ```bash
+   git clone https://github.com/nathaneil-9/AI-Text-Summarizer.git
+   ```
 
 2. Navigate to the project directory:
 
-   `cd AI-Text-Summarizer`
+   ```bash
+   cd AI-Text-Summarizer
+   ```
 
 3. Create a virtual environment:
 
-   `python -m venv .venv`
+   ```bash
+   python -m venv .venv
+   ```
 
 4. Activate the environment:
 
-   Windows PowerShell:
+   **Windows PowerShell:**
 
-   `.venv\Scripts\Activate.ps1`
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
 
 5. Install the required libraries:
 
-   `pip install -r requirements.txt`
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-6. Open the notebook:
+6. Launch the Jupyter Notebook:
 
-   `jupyter notebook AI_Text_Summarizer.ipynb`
+   ```bash
+   jupyter notebook AI_Text_Summarizer.ipynb
+   ```
 
 7. Run the notebook cells in order.
 
-The pre-trained model will be downloaded automatically from Hugging Face during its first execution.
+The pre-trained model will be downloaded automatically from Hugging Face during its first execution. The current implementation uses CPU for model inference.
 
 ## Model Information
 
 **Model:** `sshleifer/distilbart-cnn-12-6`
 
-The model is a pre-trained DistilBART summarization model available through Hugging Face Transformers. It is used to generate summaries without training a model from scratch.
+The project uses a pre-trained DistilBART summarization model available through Hugging Face Transformers. It generates summaries without requiring the model to be trained from scratch.
+
+The summarization process uses generation parameters such as minimum length, maximum length, and deterministic decoding to control the generated output.
 
 ## Evaluation
 
@@ -84,7 +98,15 @@ The model was evaluated using five text passages covering:
 4. Solar Energy
 5. Online Learning
 
-The evaluation focused on factual accuracy, preservation of important information, and the presence of unsupported information.
+The evaluation was performed manually by comparing the generated summaries with their original passages.
+
+The evaluation focused on:
+
+- Factual accuracy.
+- Preservation of the main ideas.
+- Identification of important omitted information.
+
+The results and observations are documented in the Jupyter Notebook.
 
 ## Limitations
 
