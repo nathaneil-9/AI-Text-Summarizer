@@ -1,0 +1,6 @@
+transformers==4.57.6
+torch==2.15.0
+sentencepiece
+ipywidgets
+ipykernel
+notebook
